@@ -7,3 +7,11 @@ models/
 .env
 .venv-lab3/
 trivy-report.json
+
+# Terraform local path
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+backend.hcl
+crash.log
