@@ -15,8 +15,30 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      model: ${{ steps.filter.outputs.model }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]]; then
+            echo "model=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE_SHA" "$GITHUB_SHA" | grep -Eq '^(src/|data/|scripts/|requirements[^/]*\.txt$|artifacts/|\.github/workflows/train\.yml$)'; then
+            echo "model=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "model=false" >> "$GITHUB_OUTPUT"
+          fi
+
   gate:
     name: train and gate
+    needs: changes
+    if: needs.changes.outputs.model == 'true'
     runs-on: ubuntu-latest
     env:
       MLFLOW_TRACKING_URI: http://localhost:5000
