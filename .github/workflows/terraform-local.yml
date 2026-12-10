@@ -24,6 +24,7 @@ jobs:
     env:
       TF_IN_AUTOMATION: "true"
       TF_VAR_owner: ${{ github.repository_owner }}
+      TF_VAR_prefix: ai381-rahaf
       TF_VAR_image: ghcr.io/rahafhamad610/ai381-lab2
       # The immutable full SHA of the Lab 3 image already published by CI.
       TF_VAR_image_tag: 592364fca4360b05dabfc148b83d5ec0299de074
